@@ -8,33 +8,37 @@
     <meta name="apple-mobile-web-app-title" content="KinoStar">
     <meta name="theme-color" content="#13111c">
     <title>KinoStar</title>
+    <link rel="stylesheet" href="https://github.io">
     <style>
         html, body { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #13111c; overflow: hidden; }
-        iframe { border: none; width: 100%; height: 100%; display: block; }
     </style>
 </head>
 <body>
-    <iframe id="lampa" src="https://lampa.mx" allow="autoplay; fullscreen; picture-in-picture"></iframe>
     <script>
-        var frame = document.getElementById('lampa');
-        frame.onload = function() {
-            try {
-                var win = frame.contentWindow;
-                win.localStorage.setItem('language', 'uk');
-                win.localStorage.setItem('proxy_tmdb', 'true');
-                win.localStorage.setItem('poster_size', 'w300');
-                var plugins = [
-                    'https://fikus-sup4ik.github.io/AURORA-CINEMA.io/interfays.js',
-                    'https://fikus-
+        localStorage.setItem('language', 'uk');
+        localStorage.setItem('proxy_tmdb', 'true');
+        localStorage.setItem('poster_size', 'w300');
 
-sup4ik.github.io/sinia_knopka.io/blue_button'
-                    'https://fikus-sup4ik.github.io/lampa-tube/lampa-tube.js'
-                ];
-                if (win.Lampa && win.Lampa.Utils) {
-                    win.Lampa.Utils.putScriptAsync(plugins, function() {});
-                }
-            } catch (e) {}
+        window.lampa_settings = {
+            plugins_use: true,
+            plugins_store: true
         };
+
+        var app = document.createElement('script');
+        app.src = 'https://github.io';
+        app.onload = function () {
+            var plugins = [
+                'https://fikus-sup4ik.github.io/AURORA-CINEMA.io/interfays.js',
+                'https://fikus-
+
+sup4ik.github.io/sinia_knopka.io/blue_button',
+                'https://fikus-sup4ik.github.io/lampa-tube/lampa-tube.js'
+            ];
+            if (window.Lampa && Lampa.Utils) {
+                Lampa.Utils.putScriptAsync(plugins, function () {});
+            }
+        };
+        document.body.appendChild(app);
     </script>
 </body>
 </html>
