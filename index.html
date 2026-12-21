@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KinoStar">
+    <meta name="theme-color" content="#13111c">
+    <title>KinoStar</title>
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #13111c; overflow: hidden; }
+        iframe { border: none; width: 100%; height: 100%; display: block; }
+    </style>
+</head>
+<body>
+    <iframe id="lampa" src="https://lampa.mx" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+    <script>
+        var frame = document.getElementById('lampa');
+        frame.onload = function() {
+            try {
+                var win = frame.contentWindow;
+                win.localStorage.setItem('language', 'uk');
+                win.localStorage.setItem('proxy_tmdb', 'true');
+                win.localStorage.setItem('poster_size', 'w300');
+                var plugins = [
+                    'https://fikus-sup4ik.github.io/AURORA-CINEMA.io/interfays.js',
+                    'https://fikus-
+
+sup4ik.github.io/sinia_knopka.io/blue_button'
+                    'https://fikus-sup4ik.github.io/lampa-tube/lampa-tube.js'
+                ];
+                if (win.Lampa && win.Lampa.Utils) {
+                    win.Lampa.Utils.putScriptAsync(plugins, function() {});
+                }
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
